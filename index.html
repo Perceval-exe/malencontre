@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Malencontre</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="polices.css">
+<link rel="stylesheet" href="style.css">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#19111f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Malencontre">
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
+<style>#installe{position:fixed;right:calc(16px + var(--sr));top:calc(12px + var(--st));z-index:20;max-width:230px;padding:8px 12px;background:#19111fe6;border:2px solid #c99a52;color:#f5e7c4;line-height:1.15}#installe b{display:block;color:#ffc84a;font-weight:400}#installe[hidden]{display:none}</style>
+</head>
+<body>
+<canvas id="view"></canvas>
+<canvas id="over"></canvas>
+
+<div id="hud" hidden>
+  <div id="xp"><i></i></div>
+  <div id="coin">
+    <div id="buste"><img alt=""><b>1</b></div>
+    <div class="barre" id="pv"><i class="r"></i><i class="v"></i><b></b></div>
+    <button class="barre" id="frb"><i class="v"></i><b></b></button>
+    <div id="ligne"><div id="or"></div><div id="env"></div></div>
+  </div>
+  <div id="haut"><b id="heure">7:00</b><span id="niv"></span><div id="boss" hidden><span></span><div><i class="r"></i><i class="v"></i></div></div></div>
+  <div id="droite"><canvas id="mini" width="96" height="96"></canvas><button id="pauseB" aria-label="Pause"><i></i><i></i></button></div>
+  <div id="combo" hidden><b>0</b><span></span><i></i></div>
+  <div id="arsenal"></div>
+  <div id="suivi" hidden></div>
+  <div id="invite" hidden><kbd></kbd><span></span></div>
+</div>
+<div id="ban" role="status"><b></b><span></span></div>
+<div id="toasts" role="status"></div>
+<div id="tact" hidden>
+  <div id="stick"><i></i></div>
+  <button id="tJump">Saut</button><button id="tSlide">Glisse</button><button id="tDash">Envol</button><button id="tUse" hidden>Agir</button>
+</div>
+
+<section class="ec" id="e-charge"><div class="mil"><h1>Malencontre</h1><p id="chargeT">Chargement</p><div class="jauge"><i id="chargeB"></i></div></div></section>
+<section class="ec" id="e-titre" hidden></section>
+<section class="ec voile" id="e-page" hidden></section>
+<section class="ec" id="e-choix" hidden></section>
+<section class="ec" id="e-gain" hidden></section>
+<section class="ec voile" id="e-pause" hidden></section>
+<section class="ec voile" id="e-plan" hidden></section>
+<section class="ec voile" id="e-fin" hidden></section>
+
+<script src="three.min.js"></script>
+<script src="input.js"></script>
+<script src="gfx.js"></script>
+<script src="modeles.js"></script>
+<script src="modeles2.js"></script>
+<script src="modeles3.js"></script>
+<script src="modeles4.js"></script>
+<script src="lieux.js"></script>
+<script src="monde.js"></script>
+<script src="donnees.js"></script>
+<script src="donnees2.js"></script>
+<script src="son.js"></script>
+<script src="icones.js"></script>
+<script src="icones2.js"></script>
+<script src="effets.js"></script>
+<script src="sorts.js"></script>
+<script src="sorts2.js"></script>
+<script src="betes.js"></script>
+<script src="betes2.js"></script>
+<script src="evenements.js"></script>
+<script src="carte.js"></script>
+<script src="jeu.js"></script>
+<script src="habillage.js"></script>
+<script src="ui.js"></script>
+<script>demarre().catch(e => { document.getElementById('chargeT').textContent = 'Le jeu n’a pas pu démarrer : '+(e && e.message || e); console.error(e); });</script>
+<script src="web.js"></script>
+</body>
+</html>
